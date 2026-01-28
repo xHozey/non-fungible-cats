@@ -55,3 +55,9 @@ After setting the variable, you can run the deployment with the Sepolia network:
 ```shell
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
+
+To deploy the smart contract run the following command
+
+```shell
+npm run deploy
+```
