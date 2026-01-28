@@ -8,8 +8,9 @@ contract BasicNFT {
         string name;
         string image;
     }
-    mapping(uint => address) private owners;
-    mapping(uint => URI) private metadata;
+
+    mapping(uint => address) public owners;
+    mapping(uint => URI) public metadata;
 
     constructor(string memory _nftName) {
         nftName = _nftName;
