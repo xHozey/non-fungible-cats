@@ -73,6 +73,7 @@ export const buyNFT = async (id) => {
 };
 
 export const listNFT = async (id) => {
+  console.log(id)
   try {
     const priceInWei = prompt("Enter price in wei for this NFT:");
     if (!priceInWei) return;
