@@ -41,7 +41,7 @@ contract NappingCat is BasicNFT("Napping Cats") {
         string memory _image
     ) public {
         require(msg.sender == deployer, "you are not the deployer");
-        owners[id] = address(this);
+        owners[id] = deployer;
         metadata[id] = URI({name: _name, image: _image});
         availableNft[id] = initialPrice;
         allNFTs.push(id);

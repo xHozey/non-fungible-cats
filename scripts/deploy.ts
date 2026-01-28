@@ -3,7 +3,7 @@ import { writeFileSync, readFileSync } from "fs";
 
 const deploy = async () => {
   const { ethers } = await network.connect();
-  const nappingCat = await ethers.deployContract("NappingCat", [100000000000000]);
+  const nappingCat = await ethers.deployContract("NappingCat", [5000]);
   await nappingCat.waitForDeployment();
   const address = await nappingCat.getAddress();
   for (let i = 0; i < 3; i++) {

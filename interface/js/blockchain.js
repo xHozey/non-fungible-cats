@@ -31,6 +31,7 @@ export const connectWallet = async () => {
   const deployment = await deploymentRes.json();
   provider = new ethers.BrowserProvider(window.ethereum);
   const accounts = await provider.send("eth_requestAccounts", []);
+  console.log(accounts);
   address = accounts[0];
   signer = await provider.getSigner(address);
   contract = new ethers.Contract(deployment.address, CONTRACT_ABI, signer);
@@ -42,10 +43,17 @@ export const listNfts = async () => {
   const nfts = [];
 
   for (const id of totalNFTs) {
+    const metadata = await contract.TokenURI(id);
+    const owner = await contract.ownerOf(id);
     const price = await contract.availableNft(id);
-    if (price > 0) {
-      const metadata = await contract.TokenURI(id);
-      nfts.push({ id, ...metadata, price: ethers.formatEther(price) });
+
+    if (price > 0 || owner.toLowerCase() === address.toLowerCase()) {
+      nfts.push({
+        id,
+        ...metadata,
+        price,
+        owner,
+      });
     }
   }
 
@@ -53,8 +61,31 @@ export const listNfts = async () => {
 };
 
 export const buyNFT = async (id) => {
-  const price = await contract.availableNft(id);
-  const tx = await contract.buyToken(id, { value: price });
-  await tx.wait();
-  alert("NFT purchased!");
+  try {
+    const price = await contract.availableNft(id);
+    const tx = await contract.buyToken(id, { value: price });
+    await tx.wait();
+    alert("NFT purchased!");
+  } catch (err) {
+    console.error("Buy NFT failed:", err);
+    alert("Failed to buy NFT. See console for details.");
+  }
 };
+
+export const listNFT = async (id) => {
+  try {
+    const priceInWei = prompt("Enter price in wei for this NFT:");
+    if (!priceInWei) return;
+
+    const tx = await contract.listToken(id, priceInWei);
+    await tx.wait();
+
+    alert(`NFT ${id} is now listed for ${priceInWei} ETH!`);
+  } catch (err) {
+    console.error("Listing failed:", err);
+    alert("Failed to list NFT. See console for details.");
+  }
+};
+
+window.listNFT = listNFT;
+window.buyNFT = buyNFT;
